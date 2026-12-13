@@ -1,6 +1,6 @@
 # Beispielhafter Capability-Katalog
 
-Status: Diskussionsentwurf, Stand 13.12.2026. Diese zehn Einträge zeigen, wie ein Katalog für [das vorgeschlagene Geräte- und Capability-Modell](<Geräte- und Capability-Modell.md>) aussehen **könnte**. Sie sind aus häufigen Typen und Rollen der bisherigen [DEVICES-Dokumentation](drafts/DEVICES.md) abgeleitet. Namen, Pflichtwerte und Werteverträge sind noch nicht vom ioBroker-Core freigegeben.
+Status: Diskussionsentwurf, Stand 13.12.2026. Diese zehn Einträge zeigen, wie ein Katalog für [das vorgeschlagene Geräte- und Capability-Modell](README.md) aussehen **könnte**. Sie sind aus häufigen Typen und Rollen der bisherigen [DEVICES-Dokumentation](drafts/DEVICES.md) abgeleitet. Namen, Pflichtwerte und Werteverträge sind noch nicht vom ioBroker-Core freigegeben.
 
 ## Leseregeln für die Einträge
 
@@ -12,18 +12,18 @@ Status: Diskussionsentwurf, Stand 13.12.2026. Diese zehn Einträge zeigen, wie e
 
 ## Übersicht und Zerlegung bisheriger Gerätetypen
 
-| Nr. | Vorgeschlagene Channel-Rolle | Aus bisherigen DEVICES-Typen | Abgrenzung |
-| --- | --- | --- | --- |
-| 1 | `capability.switch.v1` | `light`, `socket`, `dimmer`, `thermostat` | Eigenständige Ein/Aus-Funktion; Helligkeit, Klima und Energie sind andere Channels. |
-| 2 | `capability.brightness.v1` | `dimmer`, `ct`, `hue`, `rgb` | Dimmwert und Rückmeldung; Schalten und Farbwahl sind andere Channels. |
-| 3 | `capability.temperature.v1` | `temperature`, `airQuality`, `thermostat` | Reine Temperaturmessung; Feuchte und Sollwertregelung sind andere Fähigkeiten. |
-| 4 | `capability.humidity.v1` | `humidity`, `temperature`, `thermostat` | Reine Feuchtemessung; Temperatur ist ein anderer Channel. |
-| 5 | `capability.motion.v1` | `motion`, `camera` | Bewegungsereignis; Beleuchtungsstärke und Batterie sind andere Channels. |
-| 6 | `capability.blind.v1` | `blinds`, `blindButtons` | Position und zugehörige Fahrbefehle einer Beschattung. |
-| 7 | `capability.thermostat.v1` | `thermostat`, `airCondition` | Zusammengehörige Soll-/Ist-Temperatur und Betriebsart; separates Power bleibt `switch`. |
-| 8 | `capability.lock.v1` | `lock` | Ver- und Entriegeln mit Rückmeldung; Türkontakt ist eine andere Fähigkeit. |
-| 9 | `capability.media_player.v1` | `mediaPlayer`, `tv` | Wiedergabestatus und Transport; Lautstärke, Power und Verbindung sind andere Channels. |
-| 10 | `capability.battery.v1` | optionale Batterie-Zeilen vieler Typen | Geräteweite Akkuwerte; eigener Channel statt Wiederholung in jeder Funktion. |
+| Nr. | Vorgeschlagene Channel-Rolle | Aus bisherigen DEVICES-Typen              | Abgrenzung                                                                              |
+| --- | ---------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------- |
+| 1   | `capability.switch.v1`       | `light`, `socket`, `dimmer`, `thermostat` | Eigenständige Ein/Aus-Funktion; Helligkeit, Klima und Energie sind andere Channels.     |
+| 2   | `capability.brightness.v1`   | `dimmer`, `ct`, `hue`, `rgb`              | Dimmwert und Rückmeldung; Schalten und Farbwahl sind andere Channels.                   |
+| 3   | `capability.temperature.v1`  | `temperature`, `airQuality`, `thermostat` | Reine Temperaturmessung; Feuchte und Sollwertregelung sind andere Fähigkeiten.          |
+| 4   | `capability.humidity.v1`     | `humidity`, `temperature`, `thermostat`   | Reine Feuchtemessung; Temperatur ist ein anderer Channel.                               |
+| 5   | `capability.motion.v1`       | `motion`, `camera`                        | Bewegungsereignis; Beleuchtungsstärke und Batterie sind andere Channels.                |
+| 6   | `capability.blind.v1`        | `blinds`, `blindButtons`                  | Position und zugehörige Fahrbefehle einer Beschattung.                                  |
+| 7   | `capability.thermostat.v1`   | `thermostat`, `airCondition`              | Zusammengehörige Soll-/Ist-Temperatur und Betriebsart; separates Power bleibt `switch`. |
+| 8   | `capability.lock.v1`         | `lock`                                    | Ver- und Entriegeln mit Rückmeldung; Türkontakt ist eine andere Fähigkeit.              |
+| 9   | `capability.media_player.v1` | `mediaPlayer`, `tv`                       | Wiedergabestatus und Transport; Lautstärke, Power und Verbindung sind andere Channels.  |
+| 10  | `capability.battery.v1`      | optionale Batterie-Zeilen vieler Typen    | Geräteweite Akkuwerte; eigener Channel statt Wiederholung in jeder Funktion.            |
 
 Diese Zerlegung ist eine **Kandidatenentscheidung**. Insbesondere `blind`, `thermostat` und `media_player` sind Beispiele für eine fachlich zusammengehörige Funktion mit mehreren States. Ein nur lesbarer Schaltstatus ohne Steuerbefehl erfüllt `switch.v1` nicht; dafür wäre eine eigene Sensor-Fähigkeit zu definieren oder der State bleibt zunächst zusätzlich beziehungsweise wird legacy erkannt.
 
@@ -31,10 +31,10 @@ Diese Zerlegung ist eine **Kandidatenentscheidung**. Insbesondere `blind`, `ther
 
 **Bedeutung:** Eine unabhängig schaltbare Ein/Aus-Funktion. `true` bedeutet an, `false` aus. Ein Schalter für eine Lampe und ein Schalter für eine Steckdose verwenden dieselbe Fähigkeit; die Art des Devices entsteht nicht aus dem State-Namen.
 
-| Wert | Pflicht | State-Rolle | Typ | R/W | Weitere Regeln |
-| --- | --- | --- | --- | --- | --- |
-| `set` | ja | `switch.power` | boolean | R/W | `true=an`, `false=aus` |
-| `actual` | nein | `sensor.switch` | boolean | R/– | Rückmeldung, wenn vom Setzwert verschieden |
+| Wert     | Pflicht | State-Rolle     | Typ     | R/W | Weitere Regeln                             |
+| -------- | ------- | --------------- | ------- | --- | ------------------------------------------ |
+| `set`    | ja      | `switch.power`  | boolean | R/W | `true=an`, `false=aus`                     |
+| `actual` | nein    | `sensor.switch` | boolean | R/– | Rückmeldung, wenn vom Setzwert verschieden |
 
 ```text
 plug.0.steckdose [device]
@@ -49,10 +49,10 @@ plug.0.steckdose [device]
 
 **Bedeutung:** Eine einstellbare Helligkeit. Ein/Aus ist eine getrennte Fähigkeit.
 
-| Wert | Pflicht | State-Rolle | Typ | R/W | Weitere Regeln |
-| --- | --- | --- | --- | --- | --- |
-| `set` | ja | `level.dimmer` | number | R/W | `%`, `min=0`, `max=100`; `0` ist niedrigste Helligkeit |
-| `actual` | nein | `value.dimmer` | number | R/– | `%`, Wertebereich 0–100 |
+| Wert     | Pflicht | State-Rolle    | Typ    | R/W | Weitere Regeln                                         |
+| -------- | ------- | -------------- | ------ | --- | ------------------------------------------------------ |
+| `set`    | ja      | `level.dimmer` | number | R/W | `%`, `min=0`, `max=100`; `0` ist niedrigste Helligkeit |
+| `actual` | nein    | `value.dimmer` | number | R/– | `%`, Wertebereich 0–100                                |
 
 ```text
 light.0.lampe [device]
@@ -67,9 +67,9 @@ light.0.lampe [device]
 
 **Bedeutung:** Eine gemessene Temperatur, unabhängig davon, ob dasselbe Device auch Feuchte oder andere Werte liefert.
 
-| Wert | Pflicht | State-Rolle | Typ | R/W | Weitere Regeln |
-| --- | --- | --- | --- | --- | --- |
-| `actual` | ja | `value.temperature` | number | R/– | `°C`; eine andere Herstellereinheit wird vom Adapter umgerechnet |
+| Wert     | Pflicht | State-Rolle         | Typ    | R/W | Weitere Regeln                                                   |
+| -------- | ------- | ------------------- | ------ | --- | ---------------------------------------------------------------- |
+| `actual` | ja      | `value.temperature` | number | R/– | `°C`; eine andere Herstellereinheit wird vom Adapter umgerechnet |
 
 ```text
 sensor.0.zimmer [device]
@@ -83,9 +83,9 @@ sensor.0.zimmer [device]
 
 **Bedeutung:** Eine relative Feuchtemessung. Temperaturwerte desselben Sensors gehören in einen separaten Channel.
 
-| Wert | Pflicht | State-Rolle | Typ | R/W | Weitere Regeln |
-| --- | --- | --- | --- | --- | --- |
-| `actual` | ja | `value.humidity` | number | R/– | `%`, gültiger Bereich 0–100 |
+| Wert     | Pflicht | State-Rolle      | Typ    | R/W | Weitere Regeln              |
+| -------- | ------- | ---------------- | ------ | --- | --------------------------- |
+| `actual` | ja      | `value.humidity` | number | R/– | `%`, gültiger Bereich 0–100 |
 
 ```text
 sensor.0.zimmer [device]
@@ -99,9 +99,9 @@ sensor.0.zimmer [device]
 
 **Bedeutung:** Erkennung von Bewegung. `true` bedeutet Bewegung erkannt.
 
-| Wert | Pflicht | State-Rolle | Typ | R/W | Weitere Regeln |
-| --- | --- | --- | --- | --- | --- |
-| `detected` | ja | `sensor.motion` | boolean | R/– | `true=Bewegung`, `false=keine Bewegung` |
+| Wert       | Pflicht | State-Rolle     | Typ     | R/W | Weitere Regeln                          |
+| ---------- | ------- | --------------- | ------- | --- | --------------------------------------- |
+| `detected` | ja      | `sensor.motion` | boolean | R/– | `true=Bewegung`, `false=keine Bewegung` |
 
 ```text
 sensor.0.flur [device]
@@ -115,12 +115,12 @@ sensor.0.flur [device]
 
 **Bedeutung:** Position und zugehörige Fahrbefehle eines Rollladens oder einer Jalousie. Anders als bei `switch` und `brightness` gehören Setzposition, Istposition und Stopp zum selben Bedienablauf.
 
-| Wert | Pflicht | State-Rolle | Typ | R/W | Weitere Regeln |
-| --- | --- | --- | --- | --- | --- |
-| `positionSet` | ja | `level.blind` | number | R/W | `%`, `min=0`, `max=100`; `0=geschlossen`, `100=geöffnet` |
-| `positionActual` | nein | `value.blind` | number | R/– | `%`, gleiche Richtung |
-| `stop` | nein | `button.stop.blind` | boolean | –/W | Auslösekommando; Wertsemantik noch im Katalog festzulegen |
-| `tiltSet` | nein | `level.tilt` | number | R/W | `%`, `0=geschlossen`, `100=geöffnet` |
+| Wert             | Pflicht | State-Rolle         | Typ     | R/W | Weitere Regeln                                            |
+| ---------------- | ------- | ------------------- | ------- | --- | --------------------------------------------------------- |
+| `positionSet`    | ja      | `level.blind`       | number  | R/W | `%`, `min=0`, `max=100`; `0=geschlossen`, `100=geöffnet`  |
+| `positionActual` | nein    | `value.blind`       | number  | R/– | `%`, gleiche Richtung                                     |
+| `stop`           | nein    | `button.stop.blind` | boolean | –/W | Auslösekommando; Wertsemantik noch im Katalog festzulegen |
+| `tiltSet`        | nein    | `level.tilt`        | number  | R/W | `%`, `0=geschlossen`, `100=geöffnet`                      |
 
 ```text
 blind.0.fenster [device]
@@ -136,12 +136,12 @@ blind.0.fenster [device]
 
 **Bedeutung:** Regelung einer Zieltemperatur mit Istwert. Sollwert und Rückmeldung bilden eine gemeinsame Funktion; Power, Batterie und Feuchte sind andere Fähigkeiten.
 
-| Wert | Pflicht | State-Rolle | Typ | R/W | Weitere Regeln |
-| --- | --- | --- | --- | --- | --- |
-| `target` | ja | `level.temperature` | number | R/W | `°C`; gültiger Gerätespielraum über `min` und `max` |
-| `actual` | ja | `value.temperature` | number | R/– | `°C` |
-| `modeSet` | nein | `level.mode.thermostat` | string | R/W | `common.states` muss die unterstützten standardisierten Modi benennen |
-| `modeActual` | nein | `value.mode.thermostat` | string | R/– | gleiche Modusnamen, soweit verfügbar |
+| Wert         | Pflicht | State-Rolle             | Typ    | R/W | Weitere Regeln                                                        |
+| ------------ | ------- | ----------------------- | ------ | --- | --------------------------------------------------------------------- |
+| `target`     | ja      | `level.temperature`     | number | R/W | `°C`; gültiger Gerätespielraum über `min` und `max`                   |
+| `actual`     | ja      | `value.temperature`     | number | R/– | `°C`                                                                  |
+| `modeSet`    | nein    | `level.mode.thermostat` | string | R/W | `common.states` muss die unterstützten standardisierten Modi benennen |
+| `modeActual` | nein    | `value.mode.thermostat` | string | R/– | gleiche Modusnamen, soweit verfügbar                                  |
 
 ```text
 climate.0.heizkörper [device]
@@ -157,10 +157,10 @@ climate.0.heizkörper [device]
 
 **Bedeutung:** Ver- und Entriegeln. Die Werte folgen der bestehenden `switch.lock`-Semantik: `true=entriegelt`, `false=verriegelt`.
 
-| Wert | Pflicht | State-Rolle | Typ | R/W | Weitere Regeln |
-| --- | --- | --- | --- | --- | --- |
-| `setUnlocked` | ja | `switch.lock` | boolean | R/W | `true=entriegelt`, `false=verriegelt` |
-| `isUnlocked` | nein | `sensor.lock` | boolean | R/– | gleiche Bedeutung; Rückmeldung |
+| Wert          | Pflicht | State-Rolle   | Typ     | R/W | Weitere Regeln                        |
+| ------------- | ------- | ------------- | ------- | --- | ------------------------------------- |
+| `setUnlocked` | ja      | `switch.lock` | boolean | R/W | `true=entriegelt`, `false=verriegelt` |
+| `isUnlocked`  | nein    | `sensor.lock` | boolean | R/– | gleiche Bedeutung; Rückmeldung        |
 
 ```text
 lock.0.haustür [device]
@@ -175,15 +175,15 @@ lock.0.haustür [device]
 
 **Bedeutung:** Wiedergabestatus und Transport eines Players. Das bisherige Muster enthält auch Lautstärke, Stummschaltung und Verbindung; im neuen Modell erhalten unabhängig bedienbare Funktionen eigene Channels.
 
-| Wert | Pflicht | State-Rolle | Typ | R/W | Weitere Regeln |
-| --- | --- | --- | --- | --- | --- |
-| `state` | ja | `media.state` | string | R/– | genau `play`, `pause` oder `stop`; Herstellerwerte umwandeln |
-| `play` | nein | `button.play` | boolean | –/W | Auslösekommando |
-| `pause` | nein | `button.pause` | boolean | –/W | Auslösekommando |
-| `stop` | nein | `button.stop` | boolean | –/W | Auslösekommando |
-| `next` | nein | `button.next` | boolean | –/W | Auslösekommando |
-| `title` | nein | `media.title` | string | R/– | aktueller Titel |
-| `artist` | nein | `media.artist` | string | R/– | aktueller Interpret |
+| Wert     | Pflicht | State-Rolle    | Typ     | R/W | Weitere Regeln                                               |
+| -------- | ------- | -------------- | ------- | --- | ------------------------------------------------------------ |
+| `state`  | ja      | `media.state`  | string  | R/– | genau `play`, `pause` oder `stop`; Herstellerwerte umwandeln |
+| `play`   | nein    | `button.play`  | boolean | –/W | Auslösekommando                                              |
+| `pause`  | nein    | `button.pause` | boolean | –/W | Auslösekommando                                              |
+| `stop`   | nein    | `button.stop`  | boolean | –/W | Auslösekommando                                              |
+| `next`   | nein    | `button.next`  | boolean | –/W | Auslösekommando                                              |
+| `title`  | nein    | `media.title`  | string  | R/– | aktueller Titel                                              |
+| `artist` | nein    | `media.artist` | string  | R/– | aktueller Interpret                                          |
 
 ```text
 media.0.wohnzimmer [device]
@@ -199,11 +199,11 @@ media.0.wohnzimmer [device]
 
 **Bedeutung:** Gerätezustand des Akkus oder der Batterie. Der Channel gehört zum Device und wird nicht in jeder anderen Funktion wiederholt.
 
-| Wert | Pflicht | State-Rolle | Typ | R/W | Weitere Regeln |
-| --- | --- | --- | --- | --- | --- |
-| `percent` | mindestens einer aus `percent`/`voltage` | `value.battery` | number | R/– | `%`, Bereich 0–100 |
-| `voltage` | mindestens einer aus `percent`/`voltage` | `value.voltage` **oder** `value.battery` | number | R/– | `V`; falls `value.battery`, Unterscheidung über die Einheit |
-| `low` | nein | `indicator.maintenance.lowbat` | boolean | R/– | `true` bedeutet niedriger Batteriestand |
+| Wert      | Pflicht                                  | State-Rolle                              | Typ     | R/W | Weitere Regeln                                              |
+| --------- | ---------------------------------------- | ---------------------------------------- | ------- | --- | ----------------------------------------------------------- |
+| `percent` | mindestens einer aus `percent`/`voltage` | `value.battery`                          | number  | R/– | `%`, Bereich 0–100                                          |
+| `voltage` | mindestens einer aus `percent`/`voltage` | `value.voltage` **oder** `value.battery` | number  | R/– | `V`; falls `value.battery`, Unterscheidung über die Einheit |
+| `low`     | nein                                     | `indicator.maintenance.lowbat`           | boolean | R/– | `true` bedeutet niedriger Batteriestand                     |
 
 ```text
 sensor.0.flur [device]

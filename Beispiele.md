@@ -1,17 +1,17 @@
 # Beispiele zum Geräte- und Capability-Modell
 
-Diese Beispiele veranschaulichen den [Konzeptentwurf](<Geräte- und Capability-Modell.md>). Sie beschreiben **erwartete Ergebnisse eines vorgeschlagenen Detektors**, nicht das aktuelle Verhalten des ioBroker-Core oder des type-detectors. Objekt-IDs und Hersteller-Namen sind frei gewählt. Die Ergebnisnotation ist ebenfalls illustrativ und noch keine API.
+Diese Beispiele veranschaulichen den [Konzeptentwurf](README.md). Sie beschreiben **erwartete Ergebnisse eines vorgeschlagenen Detektors**, nicht das aktuelle Verhalten des ioBroker-Core oder des type-detectors. Objekt-IDs und Hersteller-Namen sind frei gewählt. Die Ergebnisnotation ist ebenfalls illustrativ und noch keine API.
 
 ## Annahmen für die Beispiele
 
-Damit die Ergebnisse nachvollziehbar sind, verwenden wir eine Teilmenge des [beispielhaften Capability-Katalogs](<Beispielhafter Capability-Katalog.md>):
+Damit die Ergebnisse nachvollziehbar sind, verwenden wir eine Teilmenge des [beispielhaften Capability-Katalogs](README.md):
 
-| Channel-Rolle | Pflichtwerte | Optionale Werte |
-| --- | --- | --- |
-| `capability.switch.v1` | ein beschreibbarer boolescher State mit `role=switch.power` | keine |
-| `capability.brightness.v1` | ein beschreibbarer numerischer State mit `role=level.dimmer`, `unit=%`, `min=0`, `max=100` | keine |
-| `capability.thermostat.v1` | `level.temperature` als beschreibbarer Sollwert und `value.temperature` als nur lesbarer Istwert, jeweils in `°C` | `level.mode.thermostat` als standardisierter Modus |
-| `capability.battery.v1` | mindestens einer von `value.battery` in `%` oder einem Spannungswert in `V` | der jeweils andere Messwert und `indicator.maintenance.lowbat` |
+| Channel-Rolle              | Pflichtwerte                                                                                                      | Optionale Werte                                                |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `capability.switch.v1`     | ein beschreibbarer boolescher State mit `role=switch.power`                                                       | keine                                                          |
+| `capability.brightness.v1` | ein beschreibbarer numerischer State mit `role=level.dimmer`, `unit=%`, `min=0`, `max=100`                        | keine                                                          |
+| `capability.thermostat.v1` | `level.temperature` als beschreibbarer Sollwert und `value.temperature` als nur lesbarer Istwert, jeweils in `°C` | `level.mode.thermostat` als standardisierter Modus             |
+| `capability.battery.v1`    | mindestens einer von `value.battery` in `%` oder einem Spannungswert in `V`                                       | der jeweils andere Messwert und `indicator.maintenance.lowbat` |
 
 Die Doppelverwendung von `value.battery` im letzten Beispiel illustriert die vereinbarte Zuordnung über Rolle **und** Einheit. Der Beispielkatalog erlaubt für die Spannung alternativ `value.voltage`; welche Variante künftig freigegeben wird, ist offen. Die Rollen und Pflichten dieser Tabelle sind keine bereits freigegebenen Standards.
 
@@ -42,12 +42,38 @@ light.0
 
 ```json
 {
-  "deviceId": "light.0.EG.lampe_42",
-  "capabilities": [
-    {"channelId": "light.0.EG.lampe_42.EIN_AUS", "type": "switch", "version": 1, "source": "declared", "states": {"power": "light.0.EG.lampe_42.EIN_AUS.Hersteller_ON"}},
-    {"channelId": "light.0.EG.lampe_42.Anzeige.Helligkeit", "type": "brightness", "version": 1, "source": "declared", "states": {"level": "light.0.EG.lampe_42.Anzeige.Helligkeit.Werte.RAW_LEVEL"}},
-    {"channelId": "light.0.EG.lampe_42.Diagnose.Batterie", "type": "battery", "version": 1, "source": "declared", "states": {"percent": "light.0.EG.lampe_42.Diagnose.Batterie.AkkuPct", "voltage": "light.0.EG.lampe_42.Diagnose.Batterie.AkkuVolt"}, "extraStates": ["light.0.EG.lampe_42.Diagnose.Batterie.HerstellerCode"]}
-  ]
+    "deviceId": "light.0.EG.lampe_42",
+    "capabilities": [
+        {
+            "channelId": "light.0.EG.lampe_42.EIN_AUS",
+            "type": "switch",
+            "version": 1,
+            "source": "declared",
+            "states": { "power": "light.0.EG.lampe_42.EIN_AUS.Hersteller_ON" }
+        },
+        {
+            "channelId": "light.0.EG.lampe_42.Anzeige.Helligkeit",
+            "type": "brightness",
+            "version": 1,
+            "source": "declared",
+            "states": {
+                "level": "light.0.EG.lampe_42.Anzeige.Helligkeit.Werte.RAW_LEVEL"
+            }
+        },
+        {
+            "channelId": "light.0.EG.lampe_42.Diagnose.Batterie",
+            "type": "battery",
+            "version": 1,
+            "source": "declared",
+            "states": {
+                "percent": "light.0.EG.lampe_42.Diagnose.Batterie.AkkuPct",
+                "voltage": "light.0.EG.lampe_42.Diagnose.Batterie.AkkuVolt"
+            },
+            "extraStates": [
+                "light.0.EG.lampe_42.Diagnose.Batterie.HerstellerCode"
+            ]
+        }
+    ]
 }
 ```
 
@@ -143,13 +169,22 @@ legacy.1
 
 ```json
 {
-  "deviceId": "legacy.1.lampe",
-  "source": "inferred",
-  "matches": [
-    {"pattern": "light", "stateIds": ["legacy.1.lampe.control.ON", "legacy.1.lampe.dimming.LEVEL"]},
-    {"pattern": "switch", "stateIds": ["legacy.1.lampe.control.ON"]},
-    {"pattern": "brightness", "stateIds": ["legacy.1.lampe.dimming.LEVEL"]}
-  ]
+    "deviceId": "legacy.1.lampe",
+    "source": "inferred",
+    "matches": [
+        {
+            "pattern": "light",
+            "stateIds": [
+                "legacy.1.lampe.control.ON",
+                "legacy.1.lampe.dimming.LEVEL"
+            ]
+        },
+        { "pattern": "switch", "stateIds": ["legacy.1.lampe.control.ON"] },
+        {
+            "pattern": "brightness",
+            "stateIds": ["legacy.1.lampe.dimming.LEVEL"]
+        }
+    ]
 }
 ```
 
