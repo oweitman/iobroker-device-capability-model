@@ -99,6 +99,7 @@ Der Katalog übernimmt **nicht** automatisch die großzügigen Regex des heutige
 | `electric_voltage` | `value.voltage` · n/R/V | — | Spannung. Bei Batterien kann dieselbe State-Rolle zum `battery`-Vertrag gehören; die Capability-Deklaration schafft den Kontext. |
 | `electric_frequency` | `value.frequency` · n/R/Hz | — | Netz-/Generatorfrequenz. |
 | `energy_consumed` | `value.energy.consumed` · n/R/Wh | — | Kumulierte verbrauchte Energie; kein momentaner Leistungswert. |
+| `energy_exported` | `value.energy.exported` · n/R/Wh | — | Kumulierte ins Netz eingespeiste Energie, etwa `total_returned` eines Shelly 3EM. Die Rolle ist neu vorzuschlagen; `value.energy.produced` beschreibt Erzeugung und ist nicht gleichbedeutend mit Einspeisung. |
 
 ## F. Medien, TV und Kamera
 
@@ -225,5 +226,9 @@ Ohne Channel können dieselben beiden States direkt jeweils `common.capability =
 3. **Mehrere Fähigkeiten unter einem Channel:** Die festgelegte Priorität der Channel-Deklaration lässt für darunterliegende States keine abweichende direkte Capability zu. Für solche Fälle braucht der Adapter getrennte Channels oder eine mit dem Core abgestimmte Erweiterung.
 4. **Listen und Wiederholungen:** Soll `weather_forecast_day` mit Rollenindex weitergeführt werden, oder soll ein einheitliches Listenschema die Tagesinstanzen repräsentieren?
 5. **Katalogpflege:** Wer prüft neue Kennungen, Pflichtfelder, semantische Polarität und Versionswechsel, damit Entwickler vor Veröffentlichung eine noch fehlende Fähigkeit ergänzen lassen können?
+
+## Veränderungsnachweis
+
+- 15.12.2026: `energy_exported` als Vorschlag für kumulierte Netzeinspeisung ergänzt; die dafür vorgesehene State-Rolle `value.energy.exported` benötigt noch eine Abstimmung mit den Core-Entwicklern.
 
 
