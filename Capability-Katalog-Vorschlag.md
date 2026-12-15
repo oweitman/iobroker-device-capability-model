@@ -19,6 +19,7 @@ Der Katalog übernimmt **nicht** automatisch die großzügigen Regex des heutige
 | `switch` | `1 von {switch, switch.light, switch.power}` · b/RW | `sensor.switch` oder `sensor.light` b/R | Unabhängiges Ein/Aus. `true=an`; eine numerische 0/1-Quelle benötigt eine Umwandlung oder eigens definierte Variante. |
 | `action_button` | `button` · b/W | — | Einzelner auslösbarer Befehl ohne Zustandswert. Generische Rolle reicht nur mit eindeutigem Device-Kontext. |
 | `button_event` | `button.press` · b/R | `button.long` b/R | Physisch empfangener Tastendruck; vom ausgehenden `action_button` getrennt. |
+| `button_gesture` | `value.button.action` · s/R, unterstützte Werte in `common.states` | — | Eingehendes Tasterereignis, z. B. `single`, `double` oder `hold`. Jede State-Aktualisierung ist ein Ereignis, auch bei gleichem Wert. Der Adapter erkennt Gesten und legt Doppelklick- und Hold-Schwellen fest; Konsumenten werten nur das gemeldete Ereignis aus. Die State-Rolle ist neu vorzuschlagen. |
 | `generic_level` | `level` · n/RW, `min` und `max` | `value` n/R | Semantisch noch unbekannter Stellwert. Konsumenten kennen nur Typ, Grenzen und Einheit; kein konkretes Gerät ableitbar. |
 | `generic_percentage` | `level` · n/RW/%, 0–100 | `value` n/R/% | Prozentsteller ohne weitere Semantik; enger als `generic_level`. |
 | `generic_reading` | `state` oder `value` · R, festgelegter Typ | — | Wert ohne fachlich bekannte Bedeutung; nur generische Anzeige, keine Geräteaktion. Als letzte Möglichkeit zu verwenden. |
@@ -230,5 +231,6 @@ Ohne Channel können dieselben beiden States direkt jeweils `common.capability =
 ## Veränderungsnachweis
 
 - 15.12.2026: `energy_exported` als Vorschlag für kumulierte Netzeinspeisung ergänzt; die dafür vorgesehene State-Rolle `value.energy.exported` benötigt noch eine Abstimmung mit den Core-Entwicklern.
+- 15.12.2026: `button_gesture` für eingehende String-Ereignisse ergänzt; Gestenerkennung und Zeitgrenzen liegen beim Adapter. Die vorgesehene State-Rolle `value.button.action` benötigt noch eine Abstimmung mit den Core-Entwicklern.
 
 
